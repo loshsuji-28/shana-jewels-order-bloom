@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 import { CheckCircle2, Loader2, ShoppingBag } from "lucide-react";
 
+import { ProductImage } from "@/components/product-image";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -232,7 +233,8 @@ function AddressPage() {
             <h2 className="text-2xl">Order Summary</h2>
             <ul className="mt-5 space-y-3 text-sm">
               {items.map((item) => (
-                <li key={item.id} className="grid grid-cols-[minmax(0,1fr)_auto] gap-3">
+                <li key={item.id} className="grid grid-cols-[3rem_minmax(0,1fr)_auto] items-center gap-3">
+                  <ProductImage src={item.image_url} alt={item.name} className="aspect-square" />
                   <span className="min-w-0 truncate">
                     {item.name} <span className="text-muted-foreground">× {item.quantity}</span>
                   </span>
