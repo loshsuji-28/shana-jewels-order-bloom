@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Data lives in the user's own external Supabase project, reached only with the public client in `src/lib/supabase.ts`; never add migrations, tables or Lovable Cloud. Why: the user owns and manages that schema.
+- Orders are created only through the `place_order` RPC; the browser never reads or writes `orders` / `order_items`. Why: the RPC computes authoritative totals.
