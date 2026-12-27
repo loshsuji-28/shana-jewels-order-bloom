@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { Check, Loader2 } from "lucide-react";
 
+import { FeedbackSection } from "@/components/feedback-section";
 import { ProductImage } from "@/components/product-image";
 import { Button } from "@/components/ui/button";
 import { formatINR, MAX_QTY, type Product } from "@/lib/cart";
@@ -36,6 +37,7 @@ function Home() {
     <>
       <Hero />
       <Collection />
+      <FeedbackSection />
     </>
   );
 }

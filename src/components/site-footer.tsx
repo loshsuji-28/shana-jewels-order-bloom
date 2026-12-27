@@ -1,6 +1,8 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import type { MouseEvent } from "react";
 
+import { FEEDBACK_FORM_URL } from "@/lib/feedback";
+
 const COLLECTIONS = ["Gold", "Platinum", "Silver"] as const;
 
 /** Presses the matching filter button that the Home page already renders. */
@@ -72,6 +74,15 @@ export function SiteFooter() {
                 <dd className="inline text-foreground/80">Tamil Nadu, India</dd>
               </div>
             </dl>
+            <a
+              href={FEEDBACK_FORM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-5 inline-block text-sm tracking-wide text-foreground/80 underline decoration-gold underline-offset-4 transition-colors hover:text-gold-deep"
+            >
+              Customer Feedback
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
           </div>
         </div>
 
