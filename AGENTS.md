@@ -33,3 +33,4 @@ use the editor.
 
 - Data lives in the user's own external Supabase project, reached only with the public client in `src/lib/supabase.ts`; never add migrations, tables or Lovable Cloud. Why: the user owns and manages that schema.
 - Orders are created only through the `place_order` RPC; the browser never reads or writes `orders` / `order_items`. Why: the RPC computes authoritative totals.
+- Sign-in is Supabase Auth in the browser only: one `onAuthStateChange` listener in `src/lib/auth-context.tsx`, pages that need a signed-in visitor under `src/routes/_authenticated/`, and the shop pages stay public. Why: the session lives in localStorage and checkout must work without an account.

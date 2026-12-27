@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ShoppingBag } from "lucide-react";
 
+import { UserMenu } from "@/components/user-menu";
 import { useCart } from "@/lib/cart-context";
 
 export function SiteHeader() {
@@ -12,7 +13,7 @@ export function SiteHeader() {
           <span className="font-display text-2xl tracking-[0.28em] sm:text-[1.7rem]">SHANA</span>
           <span className="mt-1 text-[0.6rem] tracking-[0.55em] text-gold-deep">JEWELS</span>
         </Link>
-        <nav className="flex items-center gap-5 text-xs uppercase tracking-[0.22em] sm:gap-9">
+        <nav className="flex items-center gap-4 text-xs uppercase tracking-[0.22em] sm:gap-9">
           <Link
             to="/"
             activeOptions={{ exact: true }}
@@ -34,6 +35,7 @@ export function SiteHeader() {
               {count}
             </span>
           </Link>
+          <UserMenu />
         </nav>
       </div>
     </header>

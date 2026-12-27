@@ -13,8 +13,14 @@ export function getSupabase(): SupabaseClient {
   if (!isSupabaseConfigured) {
     throw new Error("The jewellery catalogue is not connected yet.");
   }
+  // Sessions are kept only in the browser (localStorage); the server never holds one.
+  const inBrowser = typeof window !== "undefined";
   client ??= createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
-    auth: { persistSession: false, autoRefreshToken: false },
+    auth: {
+      persistSession: inBrowser,
+      autoRefreshToken: inBrowser,
+      detectSessionInUrl: inBrowser,
+    },
   });
   return client;
 }
